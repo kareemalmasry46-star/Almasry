@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALMASRY | خدمات التسويق الإلكتروني</title>
+<style>
+:root{--navy:#101b32;--blue:#2563eb;--bg:#f4f7fb;--muted:#64748b;--line:#e5eaf2}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:#172033}
+header{background:var(--navy);color:#fff;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:900;letter-spacing:1px}.brand small{display:block;font-size:10px;color:#b8c9e8;letter-spacing:2px;margin-top:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#e9efff;color:#1d4ed8}button.dark{background:#24324d}button.danger{background:#dc2626}
+main{max-width:1100px;margin:28px auto;padding:0 16px}.hero{background:linear-gradient(120deg,#101b32,#1e40af);color:white;padding:34px;border-radius:20px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:0 0 12px}.hero p{line-height:1.9;color:#dbeafe}.hero .stat{background:#ffffff18;border:1px solid #ffffff30;border-radius:16px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px #0f172a08}
+.card h3{margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.7}.price{font-size:22px;font-weight:900;color:#1d4ed8;margin:12px 0}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px}.section-title h2{font-size:21px;margin:0}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d7deea;border-radius:10px;margin:7px 0 13px;font:inherit;background:white}
+label{font-size:13px;font-weight:bold}form{max-width:520px}.hidden{display:none!important}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pill{background:#eaf1ff;color:#1d4ed8;border-radius:30px;padding:6px 10px;font-size:12px}
+table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f0f4fa}
+.notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:13px;border-radius:12px;line-height:1.8;font-size:13px}
+footer{text-align:center;color:var(--muted);padding:35px 12px;font-size:12px}
+@media(max-width:650px){.hero{grid-template-columns:1fr;padding:24px}header{padding:15px}.brand{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">ALMASRY<small>SOCIAL MEDIA SERVICES</small></div>
+ <nav><button class="secondary" onclick="show('home')">الرئيسية</button><button class="secondary" onclick="show('services')">الخدمات</button><button onclick="show('login')">دخول العملاء</button></nav>
+</header>
+<main>
+<section id="home">
+ <div class="hero"><div><span class="pill">منصة خدمات التسويق الإلكتروني</span><h1>كبّر حضورك الرقمي مع ALMASRY</h1><p>منصة عربية لإدارة طلبات خدمات التسويق الإلكتروني ومتابعتها من مكان واحد. ابدأ باستعراض الخدمات المتاحة وأنشئ طلبك بسهولة.</p><button onclick="show('services')">استعرض الخدمات</button></div><div class="stat"><div class="muted" style="color:#dbeafe">منصتك الرقمية</div><h2>خدماتك.. في مكان واحد</h2><p class="muted" style="color:#dbeafe">واجهة بسيطة باللغة العربية، مصممة للعمل على الهاتف والكمبيوتر.</p></div></div>
+ <div class="grid"><div class="card"><h3>طلبات منظمة</h3><p class="muted">تابع حالة الطلبات وسجلها من لوحة واحدة.</p></div><div class="card"><h3>محفظة العميل</h3><p class="muted">عرض الرصيد وطلبات شحن الحساب.</p></div><div class="card"><h3>دعم عربي</h3><p class="muted">تجربة استخدام واضحة باللغة العربية.</p></div></div>
+ <div class="notice">نسخة تجريبية أولية: لا تستقبل أموالًا حقيقية ولا تنفّذ خدمات تلقائيًا قبل إعداد قاعدة بيانات آمنة، بوابة دفع أو مراجعة التحويلات، ومزود API موثوق.</div>
+</section>
+<section id="services" class="hidden">
+ <div class="section-title"><h2>الخدمات المتاحة</h2><span class="pill">كتالوج تجريبي</span></div>
+ <div id="serviceList" class="grid"></div>
+</section>
+<section id="login" class="hidden">
+ <div class="card"><h2>دخول العملاء</h2><p class="muted">للتجربة المحلية فقط. لا تستخدم كلمة مرور حقيقية.</p>
+ <form onsubmit="login(event)"><label>البريد الإلكتروني</label><input id="email" type="email" required placeholder="name@example.com"><label>كلمة المرور</label><input id="password" type="password" required placeholder="كلمة مرور تجريبية"><button type="submit">دخول تجريبي</button></form>
+ <p class="muted">لوحة الإدارة التجريبية: admin@almasry.local — كلمة المرور: demo123</p></div>
+</section>
+<section id="dashboard" class="hidden">
+ <div class="section-title"><h2>لوحة العميل</h2><div class="row"><span class="pill" id="userLabel"></span><button class="dark" onclick="logout()">خروج</button></div></div>
+ <div class="grid"><div class="card"><div class="muted">الرصيد التجريبي</div><div class="price" id="balance">0.00 ج.م</div></div><div class="card"><div class="muted">عدد الطلبات</div><div class="price" id="orderCount">0</div></div></div>
+ <div class="grid">
+  <div class="card"><h3>طلب خدمة</h3><form onsubmit="placeOrder(event)"><label>الخدمة</label><select id="serviceSelect"></select><label>رابط الحساب أو المنشور</label><input id="target" required placeholder="https://..."><label>الكمية</label><input id="quantity" type="number" min="1" value="100" required><button type="submit">إرسال الطلب التجريبي</button></form></div>
+  <div class="card"><h3>طلب شحن رصيد</h3><p class="muted">بيانات الدفع ستضاف بعد استلامها من صاحب الموقع.</p><form onsubmit="topup(event)"><label>المبلغ بالجنيه</label><input id="amount" type="number" min="1" required><label>رقم مرجع التحويل (إن وجد)</label><input id="reference" placeholder="رقم العملية"><button type="submit">إرسال طلب الشحن</button></form></div>
+ </div>
+ <div class="section-title"><h2>طلباتي</h2></div><div class="card"><table><thead><tr><th>رقم</th><th>الخدمة</th><th>الكمية</th><th>الحالة</th></tr></thead><tbody id="orders"></tbody></table></div>
+ <div class="section-title"><h2>طلبات الشحن</h2></div><div class="card"><table><thead><tr><th>المبلغ</th><th>المرجع</th><th>الحالة</th></tr></thead><tbody id="topups"></tbody></table></div>
+</section>
+<section id="admin" class="hidden">
+ <div class="section-title"><h2>لوحة الإدارة التجريبية</h2><button class="dark" onclick="logout()">خروج</button></div>
+ <div class="notice">هذه لوحة محلية للتجربة فقط. لا تعتمد عليها لإدارة أموال أو بيانات عملاء حقيقية.</div>
+ <div class="section-title"><h2>طلبات الشحن المعلقة</h2></div><div class="card"><table><thead><tr><th>العميل</th><th>المبلغ</th><th>المرجع</th><th>الإجراء</th></tr></thead><tbody id="adminTopups"></tbody></table></div>
+ <div class="section-title"><h2>كل الطلبات</h2></div><div class="card"><table><thead><tr><th>العميل</th><th>الخدمة</th><th>الكمية</th><th>الحالة</th></tr></thead><tbody id="adminOrders"></tbody></table></div>
+</section>
+</main>
+<footer>© ALMASRY — نموذج أولي قابل للتطوير | لا توجد مدفوعات أو خدمات آلية مفعّلة في هذه النسخة</footer>
+<script>
+const services=[
+ {id:1,name:"إعداد حملة إعلانية",desc:"تجهيز حملة إعلانية وفق هدفك والجمهور المستهدف.",price:150,unit:"للحملة"},
+ {id:2,name:"تصميم منشورات للسوشيال ميديا",desc:"تصميمات أصلية مناسبة لهوية نشاطك.",price:80,unit:"للتصميم"},
+ {id:3,name:"إدارة محتوى صفحة",desc:"تنظيم وجدولة محتوى الصفحة.",price:300,unit:"للأسبوع"},
+ {id:4,name:"تحليل أداء الحساب",desc:"تقرير مبسط عن الأداء وفرص التحسين.",price:120,unit:"للتقرير"}
+];
+let current=null;
+const get=(k,d=[])=>JSON.parse(localStorage.getItem("alm_"+k)||JSON.stringify(d));
+const set=(k,v)=>localStorage.setItem("alm_"+k,JSON.stringify(v));
+function show(id){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");if(id==="services")renderServices();if(id==="dashboard")renderDashboard();if(id==="admin")renderAdmin();}
+function renderServices(){document.getElementById("serviceList").innerHTML=services.map(s=>`<div class="card"><h3>${s.name}</h3><p class="muted">${s.desc}</p><div class="price">${s.price} ج.م <small style="font-size:12px;color:#64748b">${s.unit}</small></div><button onclick="show('login')">اطلب الخدمة</button></div>`).join("");document.getElementById("serviceSelect").innerHTML=services.map(s=>`<option value="${s.id}">${s.name} — ${s.price} ج.م</option>`).join("");}
+function login(e){e.preventDefault();let email=document.getElementById("email").value.trim();let pass=document.getElementById("password").value;if(email==="admin@almasry.local"&&pass==="demo123"){current={email,admin:true};show("admin");return}let users=get("users",[]);let u=users.find(x=>x.email===email&&x.pass===pass);if(!u){u={email,pass,balance:0};users.push(u);set("users",users)}current={email};show("dashboard")}
+function logout(){current=null;show("home")}
+function placeOrder(e){e.preventDefault();let s=services.find(x=>x.id==document.getElementById("serviceSelect").value);let q=Number(document.getElementById("quantity").value);let orders=get("orders",[]);orders.push({id:Date.now(),email:current.email,service:s.name,quantity:q,target:document.getElementById("target").value,status:"بانتظار المراجعة"});set("orders",orders);e.target.reset();renderDashboard();alert("تم تسجيل الطلب في النسخة التجريبية.")}
+function topup(e){e.preventDefault();let arr=get("topups",[]);arr.push({email:current.email,amount:Number(document.getElementById("amount").value),ref:document.getElementById("reference").value,status:"قيد المراجعة"});set("topups",arr);e.target.reset();renderDashboard();alert("تم تسجيل طلب الشحن التجريبي.")}
+function renderDashboard(){if(!current)return;document.getElementById("userLabel").textContent=current.email;let user=get("users",[]).find(x=>x.email===current.email);document.getElementById("balance").textContent=(user?.balance||0).toFixed(2)+" ج.م";let orders=get("orders",[]).filter(x=>x.email===current.email);document.getElementById("orderCount").textContent=orders.length;document.getElementById("orders").innerHTML=orders.map(o=>`<tr><td>${o.id.toString().slice(-6)}</td><td>${o.service}</td><td>${o.quantity}</td><td>${o.status}</td></tr>`).join("")||"<tr><td colspan='4'>لا توجد طلبات</td></tr>";let ts=get("topups",[]).filter(x=>x.email===current.email);document.getElementById("topups").innerHTML=ts.map(t=>`<tr><td>${t.amount} ج.م</td><td>${t.ref||"-"}</td><td>${t.status}</td></tr>`).join("")||"<tr><td colspan='3'>لا توجد طلبات شحن</td></tr>";}
+function renderAdmin(){let ts=get("topups",[]);document.getElementById("adminTopups").innerHTML=ts.map((t,i)=>`<tr><td>${t.email}</td><td>${t.amount} ج.م</td><td>${t.ref||"-"}</td><td>${t.status==="قيد المراجعة"?`<button onclick="approveTopup(${i})">تأكيد يدوي تجريبي</button>`:t.status}</td></tr>`).join("")||"<tr><td colspan='4'>لا توجد طلبات شحن</td></tr>";let os=get("orders",[]);document.getElementById("adminOrders").innerHTML=os.map(o=>`<tr><td>${o.email}</td><td>${o.service}</td><td>${o.quantity}</td><td>${o.status}</td></tr>`).join("")||"<tr><td colspan='4'>لا توجد طلبات</td></tr>";}
+function approveTopup(i){let ts=get("topups",[]);let t=ts[i];let us=get("users",[]);let u=us.find(x=>x.email===t.email);if(u){u.balance=(u.balance||0)+t.amount;set("users",us);t.status="تمت الموافقة تجريبيًا";set("topups",ts);renderAdmin();}}
+renderServices();show("home");
+</script>
+</body></html>
